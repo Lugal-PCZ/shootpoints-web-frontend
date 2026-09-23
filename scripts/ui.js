@@ -1,5 +1,21 @@
 // UI manipulators
 
+document.addEventListener(
+  'click',
+  function close_popups(event) {
+    if (event.target.id !== "editAtmosphereAndPrismOffsetsIcon" && event.target.id !== "showUtilitiesIcon") {
+      var thepanel = document.getElementById("onTheFlyAdjustmentsPopup");
+      if (!thepanel.hidden && !thepanel.contains(event.target)) {
+        thepanel.hidden = true;
+      };
+      var thepanel = document.getElementById("utilitiesPopup");
+      if (!thepanel.hidden && !thepanel.contains(event.target)) {
+        thepanel.hidden = true;
+      };
+    }
+  },
+);
+
 function _fix_decimals(thefield) {
     thefield.value = thefield.value.replace(",", ".");
 }
@@ -61,7 +77,7 @@ async function os_check() {
     let oscheck = await fetch("/raspberrypi/");
     let raspberrypi = await oscheck.text();
     if (raspberrypi === "true") {
-        document.getElementById("rpiPowerOffForm").hidden = false;
+        document.getElementById("rpiUtilities").hidden = false;
         // Automatically set the Raspberry Pi clock if it is off by greater than 10 minutes from the browser time.
         let clockcheck = await fetch("/raspberrypi/clock/");
         let rpiclock = await clockcheck.text();
