@@ -235,6 +235,12 @@ function toggle_button(theformid) {
     theform.querySelector("input[type=button]:not([hidden])").disabled = !allfieldsarevalid;
 }
 
+function toggle_offset_help(button) {
+    const description = document.getElementById(button.getAttribute("aria-controls"));
+    description.hidden = !description.hidden;
+    button.setAttribute("aria-expanded", String(!description.hidden));
+}
+
 function toggle_info(thesourcemenu, theinfobutton) {
     document.getElementById(theinfobutton).hidden = true;
     if (thesourcemenu.selectedIndex) {

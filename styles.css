@@ -161,6 +161,41 @@ label:not(#setConfigsFormVerticalToleranceLabel),
 	width: 7.5em;
 }
 
+#setPrismOffsetsForm .offsetInfo {
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+#setPrismOffsetsForm .offsetInfo[aria-expanded="true"] {
+	background: lightblue;
+}
+
+#setPrismOffsetsForm .offsetHelp:not([hidden]) {
+	display: block;
+	margin: 0.25em 0 0.75em;
+	padding: 0.5em;
+	background: white;
+	border-radius: 6px;
+	line-height: 1.35;
+}
+
+#setPrismOffsetsForm .offsetHelp b {
+	margin-right: 0.5em;
+	white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+	#setPrismOffsetsForm label {
+		width: calc(100% - 3rem);
+	}
+}
+
 #sessionForm label {
 	width: 9.5em;
 }
