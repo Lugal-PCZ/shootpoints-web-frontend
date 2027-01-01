@@ -33,7 +33,7 @@ async function ensure_unique_resection_station_name() {
 		let json = await response.json();
 		json.stations.forEach(function (thestation) {
 			if (thestation.name === document.getElementById("sessionFormNewStationName").value) {
-				alert(`The station name “${newstation}” is already taken at ${thesite.name}. Please choose a different name.`);
+				alert(`The station name “${newstation}” already exists at ${thesite.name}. Please choose a different name.`);
 				document.getElementById("sessionFormNewStationName").value = "";
 			}
 		});
