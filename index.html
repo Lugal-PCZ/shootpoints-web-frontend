@@ -62,57 +62,121 @@
 			</span>
 			<span class="collapsible" hidden>
 				<hr>
-				<span style="font-size: small">(direction is in meters from prism to point, as seen from the total
-					station)</span><br>
+				<span style="font-size: small">Enter distances in meters from the prism to the point.
+					View directions from the total station.</span><br>
 				<label for="setPrismOffsetsVerticalDistance">Vertical
 					Offset:</label>
-				<input type="text" id="setPrismOffsetsVerticalDistance" name="vertical_distance"
+				<button type="button" class="offsetInfo" aria-controls="setPrismOffsetsVerticalHelp"
+					aria-expanded="false" onclick="toggle_offset_help(this);">
+					<img src="img/info.svg" alt="About the Vertical Offset">
+				</button>
+				<input type="text" id="setPrismOffsetsVerticalDistance"
+					aria-describedby="setPrismOffsetsVerticalHelp" name="vertical_distance"
 					pattern="\.\d{1,3}|[0-4](\.\d{0,3})?" inputmode="decimal" oninput="_fix_decimals(this);" size="5" />
-				<select id="setPrismOffsetsVerticalDirection" name="vertical_direction">
+				<select id="setPrismOffsetsVerticalDirection" name="vertical_direction"
+					aria-label="Vertical offset direction">
 					<option value="-1">Down</option>
 					<option value="1">Up</option>
 				</select>
 				<span class="redx" onclick="clear_field('setPrismOffsetsVerticalDistance');">×</span><br>
+				<span id="setPrismOffsetsVerticalHelp" class="offsetHelp" hidden>
+					<b aria-hidden="true">↑ ↓</b>
+					Choose Up if the point is above the prism or Down if it is below. This changes elevation only.
+				</span>
 				<label for="setPrismOffsetsLatitudeDistance">Latitude Offset:</label>
-				<input type="text" id="setPrismOffsetsLatitudeDistance" name="latitude_distance"
+				<button type="button" class="offsetInfo" aria-controls="setPrismOffsetsLatitudeHelp"
+					aria-expanded="false" onclick="toggle_offset_help(this);">
+					<img src="img/info.svg" alt="About the Latitude Offset">
+				</button>
+				<input type="text" id="setPrismOffsetsLatitudeDistance"
+					aria-describedby="setPrismOffsetsLatitudeHelp" name="latitude_distance"
 					pattern="\.\d{1,3}|[0-4](\.\d{0,3})?" inputmode="decimal" oninput="_fix_decimals(this);" size="5" />
-				<select id="setPrismOffsetsLatitudeDirection" name="latitude_direction">
+				<select id="setPrismOffsetsLatitudeDirection" name="latitude_direction"
+					aria-label="Latitude offset direction">
 					<option value="1">North</option>
 					<option value="-1">South</option>
 				</select>
 				<span class="redx" onclick="clear_field('setPrismOffsetsLatitudeDistance');">×</span><br>
+				<span id="setPrismOffsetsLatitudeHelp" class="offsetHelp" hidden>
+					<b aria-hidden="true">N ↕ S</b>
+					Move North or South along the site grid, regardless of which way the station faces.
+				</span>
 				<label for="setPrismOffsetsLongitudeDistance">Longitude Offset:</label>
-				<input type="text" id="setPrismOffsetsLongitudeDistance" name="longitude_distance"
+				<button type="button" class="offsetInfo" aria-controls="setPrismOffsetsLongitudeHelp"
+					aria-expanded="false" onclick="toggle_offset_help(this);">
+					<img src="img/info.svg" alt="About the Longitude Offset">
+				</button>
+				<input type="text" id="setPrismOffsetsLongitudeDistance"
+					aria-describedby="setPrismOffsetsLongitudeHelp" name="longitude_distance"
 					pattern="\.\d{1,3}|[0-4](\.\d{0,3})?" inputmode="decimal" oninput="_fix_decimals(this);" size="5" />
-				<select id="setPrismOffsetsLongitudeDirection" name="longitude_direction">
+				<select id="setPrismOffsetsLongitudeDirection" name="longitude_direction"
+					aria-label="Longitude offset direction">
 					<option value="1">East</option>
 					<option value="-1">West</option>
 				</select>
 				<span class="redx" onclick="clear_field('setPrismOffsetsLongitudeDistance');">×</span><br>
+				<span id="setPrismOffsetsLongitudeHelp" class="offsetHelp" hidden>
+					<b aria-hidden="true">W ↔ E</b>
+					Move East or West along the site grid, regardless of which way the station faces.
+				</span>
 				<label for="setPrismOffsetsRadialDistance">Radial Offset:</label>
-				<input type="text" id="setPrismOffsetsRadialDistance" name="radial_distance"
+				<button type="button" class="offsetInfo" aria-controls="setPrismOffsetsRadialHelp"
+					aria-expanded="false" onclick="toggle_offset_help(this);">
+					<img src="img/info.svg" alt="About the Radial Offset">
+				</button>
+				<input type="text" id="setPrismOffsetsRadialDistance"
+					aria-describedby="setPrismOffsetsRadialHelp" name="radial_distance"
 					pattern="\.\d{1,3}|[0-4](\.\d{0,3})?" inputmode="decimal" oninput="_fix_decimals(this);" size="5" />
-				<select id="setPrismOffsetsRadialDirection" name="radial_direction">
+				<select id="setPrismOffsetsRadialDirection" name="radial_direction"
+					aria-label="Radial offset direction">
 					<option value="1">Away</option>
 					<option value="-1">Toward</option>
 				</select>
 				<span class="redx" onclick="clear_field('setPrismOffsetsRadialDistance');">×</span><br>
+				<span id="setPrismOffsetsRadialHelp" class="offsetHelp" hidden>
+					<b aria-hidden="true">↑ ↓</b>
+					Follow the horizontal line from the station through the prism. Choose Away for a point farther
+					from the station or Toward for a closer point.
+				</span>
 				<label for="setPrismOffsetsTangentDistance">Tangent Offset:</label>
-				<input type="text" id="setPrismOffsetsTangentDistance" name="tangent_distance"
+				<button type="button" class="offsetInfo" aria-controls="setPrismOffsetsTangentHelp"
+					aria-expanded="false" onclick="toggle_offset_help(this);">
+					<img src="img/info.svg" alt="About the Tangent Offset">
+				</button>
+				<input type="text" id="setPrismOffsetsTangentDistance"
+					aria-describedby="setPrismOffsetsTangentHelp" name="tangent_distance"
 					pattern="\.\d{1,3}|[0-4](\.\d{0,3})?" inputmode="decimal" oninput="_fix_decimals(this);" size="5" />
-				<select id="setPrismOffsetsTangentDirection" name="tangent_direction">
+				<select id="setPrismOffsetsTangentDirection" name="tangent_direction"
+					aria-label="Tangent offset direction">
 					<option value="1">Right</option>
 					<option value="-1">Left</option>
 				</select>
 				<span class="redx" onclick="clear_field('setPrismOffsetsTangentDistance');">×</span><br>
+				<span id="setPrismOffsetsTangentHelp" class="offsetHelp" hidden>
+					<b aria-hidden="true">← →</b>
+					Looking from the station toward the prism, move Left or Right in a straight line perpendicular
+					to the sight line in plan view.
+				</span>
 				<label for="setPrismOffsetsWedgeDistance">Wedge Offset:</label>
-				<input type="text" id="setPrismOffsetsWedgeDistance" name="wedge_distance"
+				<button type="button" class="offsetInfo" aria-controls="setPrismOffsetsWedgeHelp"
+					aria-expanded="false" onclick="toggle_offset_help(this);">
+					<img src="img/info.svg" alt="About the Wedge Offset">
+				</button>
+				<input type="text" id="setPrismOffsetsWedgeDistance"
+					aria-describedby="setPrismOffsetsWedgeHelp" name="wedge_distance"
 					pattern="\.\d{1,3}|[0-4](\.\d{0,3})?" inputmode="decimal" oninput="_fix_decimals(this);" size="5" />
-				<select id="setPrismOffsetsWedgeDirection" name="wedge_direction">
+				<select id="setPrismOffsetsWedgeDirection" name="wedge_direction"
+					aria-label="Wedge offset direction">
 					<option value="1">Clockwise</option>
 					<option value="-1">Counter-Clockwise</option>
 				</select>
 				<span class="redx" onclick="clear_field('setPrismOffsetsWedgeDistance');">×</span><br>
+				<span id="setPrismOffsetsWedgeHelp" class="offsetHelp" hidden>
+					<b aria-hidden="true">↻ ↺</b>
+					The point and prism are the same horizontal distance from the station. Choose Clockwise or
+					Counter-Clockwise as seen from above. Enter the straight-line distance between the prism and
+					point in meters.
+				</span>
 				<input type="button" id="setPrismOffsetsFormButton" class="safe" value="Set Prism Offsets"
 					onclick="set_prism_offsets();" />
 			</span>
